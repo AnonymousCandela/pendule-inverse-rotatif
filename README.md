@@ -32,6 +32,18 @@ L'objectif : amener un pendule de sa position pendante jusqu'à la verticale (sw
 
 ![Mesures en équilibre : angle du pendule α et tension moteur Vm](balance_mesures.png)
 
+```mermaid
+flowchart LR
+    REF["Consigne du bras<br/>θ = ±20°"] --> K
+    SW{"Pendule proche<br/>de la verticale ?<br/>abs(α) < 12°"}
+    SW -- non --> SU["Swing-up<br/>basé sur l'énergie"]
+    SW -- oui --> K["Retour d'état<br/>u = −K·x"]
+    SU --> MOT["Moteur SRV02<br/>+ bras rotatif"]
+    K --> MOT
+    MOT --> PEN["Pendule ROTPEN"]
+    PEN -- "θ, α mesurés<br/>(encodeurs)" --> SW
+```
+
 ## Démarche
 
 1. **Modélisation** : équations du mouvement par Euler-Lagrange, linéarisation autour de la verticale, modèle d'état 4×4 (θ, α, θ̇, α̇) incluant la dynamique du moteur. En boucle ouverte, le système a un pôle instable.
