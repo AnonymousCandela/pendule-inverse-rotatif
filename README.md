@@ -2,6 +2,17 @@
 
 Projet de fin de session du cours **GEN1743 – Commande numérique** (UQO, hiver 2026), réalisé en équipe de 2 avec **Ariel Toussaint Bekobo Nguedi**, sur le banc **Quanser SRV02 + ROTPEN**.
 
+## English summary
+
+Rotary inverted pendulum on a Quanser SRV02 + ROTPEN bench: an energy-based swing-up brings the pendulum from hanging to upright, then a state-feedback controller (pole placement) keeps it balanced.
+
+Approach: Euler–Lagrange modelling, linearized 4-state model, controllability check, gain computed via the companion form and verified with MATLAB place(); automatic switch to balance control when |α| < 12°.
+Results on the real bench: max pendulum deviation 8.5° (spec < 15°), max motor voltage 3.7 V (spec < 10 V), consistent with simulation.
+Tools: MATLAB, Simulink, QUARC (real-time).
+
+Team project (2 students), Digital Control (GEN1743), Université du Québec en Outaouais, Winter 2026.
+## 
+
 L'objectif : amener un pendule de sa position pendante jusqu'à la verticale (swing-up), puis le maintenir en équilibre avec un contrôleur par retour d'état, d'abord en simulation MATLAB/Simulink, puis sur le système réel.
 
 <p align="center"><img src="swingup.gif" width="300" alt="Swing-up puis équilibre sur le banc Quanser"><br><em>Sur le banc réel : le pendule part de la position pendante, se redresse (swing-up) puis reste en équilibre. Accéléré 1,5×. <a href="swingup_extrait.mp4">Extrait vidéo</a></em></p>
